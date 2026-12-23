@@ -28,4 +28,5 @@ jobs:
         with:
           node-version: 22
       - run: corepack enable && pnpm install --frozen-lockfile
+      - run: mkdir -p .astro
       - uses: withastro/action-studio@main
