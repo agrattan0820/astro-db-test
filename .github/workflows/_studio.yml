@@ -1,7 +1,12 @@
 name: Astro Studio
 
 env:
-  ASTRO_STUDIO_APP_TOKEN: ${{secrets.ASTRO_STUDIO_APP_TOKEN }}
+  ASTRO_STUDIO_APP_TOKEN: ${{ secrets.ASTRO_STUDIO_APP_TOKEN }}
+  # @astrojs/db 0.16+ no longer talks to Astro Studio. Prefer real libSQL
+  # credentials when they exist; otherwise verify against a local file so the
+  # schema check can still run after Studio was shut down.
+  ASTRO_DB_APP_TOKEN: ${{ secrets.ASTRO_DB_APP_TOKEN || secrets.ASTRO_STUDIO_APP_TOKEN }}
+  ASTRO_DB_REMOTE_URL: ${{ secrets.ASTRO_DB_REMOTE_URL || 'file:./.astro/ci-remote.db' }}
 
 on:
   push:
